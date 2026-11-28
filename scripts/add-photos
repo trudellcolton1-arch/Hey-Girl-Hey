@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Add photos to the site gallery.
+
+Usage:
+    scripts/add-photos YYYY-MM photo1.jpg [photo2.png ...]
+
+For each input image this script:
+  1. writes assets/img/gallery/YYYY-MM/<name>.webp       (max 1600px wide)
+  2. writes assets/img/gallery/YYYY-MM/<name>.thumb.webp (max 500px wide, shown in the grid)
+  3. appends {"file", "alt", "caption"} to that month in assets/data/gallery.json
+
+Afterwards, open assets/data/gallery.json and fill in the "alt" text (required for
+accessibility) and an optional "caption" for each new entry. The gallery page picks
+up new months automatically; nothing else needs editing.
+
+Requires Pillow:  pip install Pillow
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+try:
+    from PIL import Image
+except ImportError:
+    sys.exit("This script needs Pillow. Install it with:  pip install Pillow")
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "assets" / "data" / "gallery.json"
+FULL_WIDTH = 1600
+THUMB_WIDTH = 500
+
+
+def slugify(name: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return slug or "photo"
+
+
+def save_resized(im: Image.Image, width: int, dest: Path) -> None:
+    if im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    im.save(dest, "WEBP", quality=82, method=6)
+
+
+def main() -> None:
+    if len(sys.argv) < 3 or not re.fullmatch(r"\d{4}-\d{2}", sys.argv[1]):
+        sys.exit(__doc__)
+    month = sys.argv[1]
+    out_dir = ROOT / "assets" / "img" / "gallery" / month
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    data = json.loads(DATA.read_text())
+    entries = data.setdefault("months", {}).setdefault(month, [])
+    existing = {e["file"] for e in entries}
+
+    for arg in sys.argv[2:]:
+        src = Path(arg)
+        if not src.is_file():
+            sys.exit(f"Not a file: {src}")
+        base = slugify(src.stem)
+        name = f"{base}.webp"
+        n = 2
+        while name in existing or (out_dir / name).exists():
+            name = f"{base}-{n}.webp"
+            n += 1
+        im = Image.open(src).convert("RGB")
+        save_resized(im, FULL_WIDTH, out_dir / name)
+        save_resized(im, THUMB_WIDTH, out_dir / name.replace(".webp", ".thumb.webp"))
+        entries.append({"file": name, "alt": "", "caption": ""})
+        existing.add(name)
+        print(f"added {out_dir / name} (+ thumbnail)")
+
+    data["months"] = dict(sorted(data["months"].items()))
+    DATA.write_text(json.dumps(data, indent=2) + "\n")
+    print(f"\nUpdated {DATA}.")
+    print('Now fill in the "alt" text (and optional "caption") for the new entries.')
+
+
+if __name__ == "__main__":
+    main()
