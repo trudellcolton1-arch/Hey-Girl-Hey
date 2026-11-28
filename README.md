@@ -33,6 +33,16 @@ assets/img/           # logo.webp/.jpg, logo-sm.jpg, favicon.svg/.png, apple-tou
 
 Header and footer are duplicated in each page. To change them, edit every `.html` file (a `sed` across `*.html` works).
 
+### Adding a home-page event
+
+Events live in `index.html` in the **Upcoming Events** section (`<article class="event__inner">` blocks, soonest first) and the **Past Events** section (`<li class="past-event">` cards, newest first). Each card carries the data `assets/js/events.js` needs to move it to Past Events automatically the day **after** its end date (America/Chicago):
+
+- `data-end-date` — the event's last day, `YYYY-MM-DD`
+- `data-title` — the title for its Past Events card
+- `data-held` — the one-line "Held …" label for its Past Events card
+
+To add an event: drop a ~900px-wide flyer in `assets/img/events/` as `.webp` + `.jpg`, copy an existing `<article class="event__inner">` block, fill in the flyer, text details, and the three data attributes, and bump the `?v=` query on `styles.css` if you touched CSS. The static HTML should be correct on deploy day (the script only keeps it correct afterwards, and the page still works with JS off). When an event is long over, move its markup into Past Events so the no-JS page stays accurate.
+
 ### Hero photo
 
 The home hero is a pink gradient with the logo. To use a group photo instead, add class `hero--photo` to the `<section class="hero">` and set the image via `style="--hero-img:url('/assets/img/hero.jpg')"`, then allow inline styles in the CSP or move the URL into `styles.css`.
