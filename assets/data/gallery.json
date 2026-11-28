@@ -1,0 +1,22 @@
+{
+  "startMonth": "2026-08",
+  "months": {
+    "2026-11": [
+      {
+        "file": "friendsgiving-2026.webp",
+        "alt": "H.E.Y. G.I.R.L. Friendsgiving flyer with fall leaves, pumpkins, and butterflies",
+        "caption": "Friendsgiving at Main Event Grand Prairie - November 21, 2026"
+      },
+      {
+        "file": "skatesgiving-2026.webp",
+        "alt": "Pop Up Thanksgiving Break Skate flyer with kids on roller skates",
+        "caption": "Thank You Skatesgiving at Redbird Skateland - November 28, 2026"
+      },
+      {
+        "file": "toy-drive-2026.webp",
+        "alt": "The First H.E.Y. G.I.R.L. Toy Drive flyer with a teddy bear and wrapped gifts",
+        "caption": "Toy Drive with the Metropolitan Dream Center Dallas - donations due December 15, 2026"
+      }
+    ]
+  }
+}
