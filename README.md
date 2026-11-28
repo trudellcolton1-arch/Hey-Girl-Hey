@@ -20,6 +20,8 @@ Multi-page static site. Clean URLs via `vercel.json` (`/about` serves `about.htm
 ```
 index.html            # Home: hero, three-column band, newsletter + contact
 about.html            # Purpose, Mission, Vision, Pillars, Scriptures
+events.html           # Upcoming + Past events (date-driven via assets/js/events.js)
+gallery.html          # Photo gallery by month (assets/data/gallery.json + assets/js/gallery.js)
 team.html             # Officers, Board of Directors, S'HEROs (mentors)
 get-help.html         # Domestic violence resources + safe browsing
 support.html          # Give, Volunteer, Mentor, Pray, Partner
@@ -33,15 +35,24 @@ assets/img/           # logo.webp/.jpg, logo-sm.jpg, favicon.svg/.png, apple-tou
 
 Header and footer are duplicated in each page. To change them, edit every `.html` file (a `sed` across `*.html` works).
 
-### Adding a home-page event
+### Adding an event
 
-Events live in `index.html` in the **Upcoming Events** section (`<article class="event__inner">` blocks, soonest first) and the **Past Events** section (`<li class="past-event">` cards, newest first). Each card carries the data `assets/js/events.js` needs to move it to Past Events automatically the day **after** its end date (America/Chicago):
+Events live on `events.html` in the **Upcoming Events** section (`<article class="event__inner">` blocks, soonest first) and the **Past Events** section (`<li class="past-event">` cards, newest first). Each card carries the data `assets/js/events.js` needs to move it to Past Events automatically the day **after** its end date (America/Chicago):
 
 - `data-end-date` — the event's last day, `YYYY-MM-DD`
 - `data-title` — the title for its Past Events card
 - `data-held` — the one-line "Held …" label for its Past Events card
 
-To add an event: drop a ~900px-wide flyer in `assets/img/events/` as `.webp` + `.jpg`, copy an existing `<article class="event__inner">` block, fill in the flyer, text details, and the three data attributes, and bump the `?v=` query on `styles.css` if you touched CSS. The static HTML should be correct on deploy day (the script only keeps it correct afterwards, and the page still works with JS off). When an event is long over, move its markup into Past Events so the no-JS page stays accurate.
+To add an event: drop a ~900px-wide flyer in `assets/img/events/` as `.webp` + `.jpg`, copy an existing `<article class="event__inner">` block in `events.html`, fill in the flyer, text details, and the three data attributes, and bump the `?v=` query on `styles.css` if you touched CSS. The static HTML should be correct on deploy day (the script only keeps it correct afterwards, and the page still works with JS off). When an event is long over, move its markup into Past Events so the no-JS page stays accurate. The home page only links to `/events`.
+
+### Adding gallery photos
+
+The gallery (`gallery.html`) renders one section per month, newest first, from **August 2026 up to the current month** (America/Chicago) — new months appear automatically, and empty months show "Photos coming soon". The photo list lives in one data file: `assets/data/gallery.json`.
+
+1. Run `scripts/add-photos YYYY-MM photo1.jpg photo2.png …` (needs Python + Pillow). It resizes each photo into `assets/img/gallery/YYYY-MM/` as a ~1600px `.webp` plus a ~500px `.thumb.webp`, and appends entries to `gallery.json`.
+2. Open `assets/data/gallery.json` and fill in each new entry's `alt` text (required) and optional `caption`.
+
+That's it — no HTML changes. `assets/js/gallery.js` builds the grid (lazy-loaded thumbnails) and the lightbox (keyboard: Esc/arrows; swipe on touch). Bump the service worker `VERSION` in `sw.js` when you add photos so returning visitors see them.
 
 ### Hero photo
 
