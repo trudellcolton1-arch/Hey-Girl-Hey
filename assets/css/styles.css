@@ -12,6 +12,9 @@
   --pink-50:  #fff6fa;
   --teal-500: #1aa3b5;
   --gold-500: #d9a21b;
+  --crown-gold: #e4a85b;       /* sampled from the crown in assets/img/logo.jpg */
+  --crown-gold-dark: #d4933f;  /* hover/focus shade */
+  --crown-ink: #3f2a09;        /* text on crown gold, 6.5:1 AA */
   --ink: #2b1a24;
   --ink-soft: #5c4652;
   --muted: #8d7482;
@@ -98,6 +101,9 @@ strong { font-weight: 500; }
 .btn--outline-light { color: #fff !important; border-color: #fff; }
 .btn--outline-light:hover { background: rgba(255,255,255,0.15); }
 .btn--danger { background: var(--danger); color: #fff !important; border-color: var(--danger); }
+.btn--donate { background: var(--crown-gold); color: var(--crown-ink) !important; border-color: var(--crown-gold); }
+.btn--donate:hover, .btn--donate:focus-visible { background: var(--crown-gold-dark); border-color: var(--crown-gold-dark); color: var(--crown-ink) !important; }
+.btn--donate:focus-visible { outline: 3px solid var(--crown-ink); outline-offset: 2px; }
 .btn--sm { padding: 0.6rem 1.2rem; font-size: 0.8rem; }
 
 /* ---------- Hero (home) ---------- */
