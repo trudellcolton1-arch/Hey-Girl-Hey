@@ -73,17 +73,6 @@
     });
   });
 
-  // ---------- Donate (placeholder) ----------
-  // TODO: Replace with Stripe Payment Link. e.g. https://donate.stripe.com/xxxx
-  document.querySelectorAll('[data-donate]').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      if (btn.getAttribute('href') === '#donate') {
-        e.preventDefault();
-        alert('Donations coming soon. Thank you for your support!');
-      }
-    });
-  });
-
   // ---------- PWA: service worker ----------
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });

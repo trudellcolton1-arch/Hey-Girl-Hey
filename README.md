@@ -26,7 +26,7 @@ support.html          # Give, Volunteer, Mentor, Pray, Partner
 contact.html          # Contact form + info
 404.html
 assets/css/styles.css # Pink palette, Jost typeface, reference-style layout
-assets/js/main.js     # Quick Exit, nav, form + donate placeholders
+assets/js/main.js     # Quick Exit, nav, form placeholders
 assets/img/team/      # Headshots: officers/board 4:5 or 1:1 at 800px; S'HEROs 1:1 at 800px
 assets/img/           # logo.webp/.jpg, logo-sm.jpg, favicon.svg/.png, apple-touch-icon.png, og-image.jpg
 ```
@@ -96,8 +96,8 @@ A hot pink **I Need Help Now** button under the hero. Flow: confirm sheet (with 
 - [x] Local Shelters & Services numbers verified 2026-11-03 against Dallas County DA and City of Dallas DV resource lists (Genesis 214-946-4357, The Family Place 214-941-1991, NDVH TTY 800-787-3224).
 - [ ] Replace placeholder phone `(000) 000-0000` and `@hghey.org` emails with real ones.
 - [ ] Wire the contact form (Formspree, Netlify Forms, or Supabase Edge Function).
-- [ ] Replace the Donate button href with a Stripe Payment Link.
-- [ ] Add 501(c)(3) status and EIN to the Donate card once approved.
+- [x] Donate buttons link to the PayPal donation page (opens in a new tab).
+- [x] 501(c)(3) status and EIN 42-5094251 on the Donate card, footer, Privacy, and Terms.
 - [ ] Set real domain in `og:url`, JSON-LD `url`, `sitemap.xml`, `robots.txt`, and all `@hghey.org` emails once mailboxes exist.
 - [x] Privacy, Terms, and On-Call Alert Program pages (`/privacy`, `/terms`, `/sms-alerts`), linked in every footer.
 - [ ] Never publish a shelter or safe-house address. Use a PO Box.
