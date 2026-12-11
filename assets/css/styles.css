@@ -12,9 +12,7 @@
   --pink-50:  #fff6fa;
   --teal-500: #1aa3b5;
   --gold-500: #d9a21b;
-  --crown-gold: #e4a85b;       /* sampled from the crown in assets/img/logo.jpg */
-  --crown-gold-dark: #d4933f;  /* hover/focus shade */
-  --crown-ink: #3f2a09;        /* text on crown gold, 6.5:1 AA */
+  --crown-ink: #3f2a09;        /* text on crown gold #e4a85b (sampled from logo.jpg crown), 6.5:1 AA */
   --ink: #2b1a24;
   --ink-soft: #5c4652;
   --muted: #8d7482;
@@ -77,6 +75,7 @@ strong { font-weight: 500; }
 .site-nav a { display: block; padding: 0.65rem 0.5rem; text-decoration: none; color: var(--pink-700); font-weight: 400; font-size: 1.05rem; }
 .site-nav a[aria-current="page"] { color: var(--pink-900); font-weight: 500; }
 .site-nav .btn { margin-top: 0.5rem; text-align: center; }
+.site-nav .crown-btn { display: flex; margin: 0.6rem auto 0.25rem; }
 
 @media (min-width: 1024px) {
   .nav-toggle { display: none; }
@@ -84,6 +83,7 @@ strong { font-weight: 500; }
   .site-nav ul { flex-direction: row; align-items: center; gap: 0.25rem; padding: 0; }
   .site-nav a { padding: 0.5rem 0.75rem; font-size: 1.05rem; }
   .site-nav .btn { margin: 0 0 0 0.75rem; }
+  .site-nav .crown-btn { display: inline-flex; margin: 0 0 0 0.75rem; }
 }
 
 /* ---------- Buttons (rectangular, reference style) ---------- */
@@ -101,10 +101,27 @@ strong { font-weight: 500; }
 .btn--outline-light { color: #fff !important; border-color: #fff; }
 .btn--outline-light:hover { background: rgba(255,255,255,0.15); }
 .btn--danger { background: var(--danger); color: #fff !important; border-color: var(--danger); }
-.btn--donate { background: var(--crown-gold); color: var(--crown-ink) !important; border-color: var(--crown-gold); }
-.btn--donate:hover, .btn--donate:focus-visible { background: var(--crown-gold-dark); border-color: var(--crown-gold-dark); color: var(--crown-ink) !important; }
-.btn--donate:focus-visible { outline: 3px solid var(--crown-ink); outline-offset: 2px; }
 .btn--sm { padding: 0.6rem 1.2rem; font-size: 0.8rem; }
+
+/* ---------- Crown Donate button ----------
+   The button face is /assets/img/crown-btn.svg (vector crown, golds sampled
+   from the crown in /assets/img/logo.jpg). The label sits on the crown band. */
+.crown-btn {
+  display: inline-flex; align-items: flex-end; justify-content: center;
+  width: 100px; height: 48px; padding: 0 0 7px; border: 0;
+  background: url('/assets/img/crown-btn.svg') no-repeat center / 100% 100%;
+  color: var(--crown-ink) !important; text-decoration: none;
+  font-family: inherit; font-weight: 600; font-size: 0.68rem;
+  letter-spacing: 0.12em; text-transform: uppercase; line-height: 1;
+  filter: drop-shadow(0 1px 1px rgba(63, 42, 9, 0.25));
+  transition: filter 0.15s, transform 0.15s;
+}
+.crown-btn:hover { transform: translateY(-2px); filter: drop-shadow(0 4px 5px rgba(63, 42, 9, 0.3)) brightness(1.06) saturate(1.06); }
+.crown-btn:active { transform: translateY(0); filter: drop-shadow(0 1px 1px rgba(63, 42, 9, 0.25)) brightness(0.95); }
+.crown-btn:focus-visible { outline: 3px solid var(--crown-ink); outline-offset: 3px; border-radius: 10px; }
+.crown-btn--lg { width: 172px; height: 82px; padding-bottom: 12px; font-size: 1rem; }
+.card .crown-btn { margin-top: 0.75rem; }
+@media (prefers-reduced-motion: reduce) { .crown-btn, .crown-btn:hover, .crown-btn:active { transition: none; transform: none; } }
 
 /* ---------- Hero (home) ---------- */
 .hero {

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 96">
+  <!-- Gold crown button face. Golds sampled from the crown in /assets/img/logo.jpg:
+       body #e4a85b, highlight #fbe3a4, shade #c08335, outline #9a6b24, pink gems #e0197f. -->
+  <defs>
+    <linearGradient id="peaks" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe3a4"/>
+      <stop offset="0.45" stop-color="#e9b267"/>
+      <stop offset="1" stop-color="#c88a38"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eeb469"/>
+      <stop offset="0.55" stop-color="#e4a85b"/>
+      <stop offset="1" stop-color="#c58a3c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- peaks -->
+  <path d="M22 62 L12 20 L56 41 L100 9 L144 41 L188 20 L178 62 Z"
+        fill="url(#peaks)" stroke="#9a6b24" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- finial balls on the points -->
+  <circle cx="12" cy="17" r="5" fill="url(#peaks)" stroke="#9a6b24" stroke-width="1.5"/>
+  <circle cx="100" cy="8" r="6" fill="url(#peaks)" stroke="#9a6b24" stroke-width="1.5"/>
+  <circle cx="188" cy="17" r="5" fill="url(#peaks)" stroke="#9a6b24" stroke-width="1.5"/>
+
+  <!-- pink gems, like the logo's tiara -->
+  <circle cx="100" cy="40" r="6.5" fill="#e0197f"/>
+  <circle cx="98" cy="38" r="2" fill="#ff8ccb" opacity="0.9"/>
+  <circle cx="57" cy="49" r="4" fill="#e0197f" opacity="0.9"/>
+  <circle cx="143" cy="49" r="4" fill="#e0197f" opacity="0.9"/>
+
+  <!-- band (label area) -->
+  <rect x="18" y="58" width="164" height="31" rx="8"
+        fill="url(#band)" stroke="#9a6b24" stroke-width="2"/>
+  <rect x="24" y="61.5" width="152" height="4" rx="2" fill="#fbe3a4" opacity="0.5"/>
+</svg>
