@@ -1,36 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 96">
-  <!-- Gold crown button face. Golds sampled from the crown in /assets/img/logo.jpg:
-       body #e4a85b, highlight #fbe3a4, shade #c08335, outline #9a6b24, pink gems #e0197f. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 124">
+  <!-- Gold crown button face for .crown-btn. Modelled on the gleaming tiara in /assets/img/logo.jpg:
+       layered metallic golds (#7a4e10 shade .. #fff6d0 specular), faceted pink gems in the brand pink
+       (#e0197f / #ff8ccb) and sparkle accents. The "DONATE" label is real HTML text drawn over the band. -->
   <defs>
-    <linearGradient id="peaks" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fbe3a4"/>
-      <stop offset="0.45" stop-color="#e9b267"/>
-      <stop offset="1" stop-color="#c88a38"/>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"    stop-color="#fff3c4"/>
+      <stop offset="0.16" stop-color="#f9d978"/>
+      <stop offset="0.34" stop-color="#e5ad3c"/>
+      <stop offset="0.50" stop-color="#c3841f"/>
+      <stop offset="0.64" stop-color="#eec25a"/>
+      <stop offset="0.80" stop-color="#fde9a8"/>
+      <stop offset="1"    stop-color="#d49a2e"/>
+    </linearGradient>
+    <linearGradient id="goldSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#fffbe8" stop-opacity="0.95"/>
+      <stop offset="0.28" stop-color="#fff3c4" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.85" stop-color="#7a4e10" stop-opacity="0.12"/>
+      <stop offset="1"    stop-color="#5e3a0a" stop-opacity="0.35"/>
     </linearGradient>
     <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#eeb469"/>
-      <stop offset="0.55" stop-color="#e4a85b"/>
-      <stop offset="1" stop-color="#c58a3c"/>
+      <stop offset="0"    stop-color="#8a5a14"/>
+      <stop offset="0.07" stop-color="#f3cf6b"/>
+      <stop offset="0.22" stop-color="#ffe9ad"/>
+      <stop offset="0.45" stop-color="#f6cf64"/>
+      <stop offset="0.72" stop-color="#e4ad3e"/>
+      <stop offset="0.92" stop-color="#b57a1c"/>
+      <stop offset="1"    stop-color="#7a4e10"/>
     </linearGradient>
+    <linearGradient id="bandSweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0"    stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="0.30" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.74" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="0.88" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gem" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0"    stop-color="#ffe0f1"/>
+      <stop offset="0.28" stop-color="#ff8ccb"/>
+      <stop offset="0.62" stop-color="#e0197f"/>
+      <stop offset="1"    stop-color="#8e0a4f"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0"    stop-color="#fff8dc"/>
+      <stop offset="0.45" stop-color="#f3cc62"/>
+      <stop offset="1"    stop-color="#a86d16"/>
+    </radialGradient>
+    <radialGradient id="glint" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1"   stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="spark" d="M0-7 C0.6-2.4 2.4-0.6 7 0 C2.4 0.6 0.6 2.4 0 7 C-0.6 2.4-2.4 0.6-7 0 C-2.4-0.6-0.6-2.4 0-7 Z"/>
+    <!-- faceted diamond gem (used scaled at each size) -->
+    <g id="facet">
+      <polygon points="0,-11 9,-4 6,8 0,12 -6,8 -9,-4" fill="url(#gem)"/>
+      <polygon points="0,-11 9,-4 0,-2 -9,-4" fill="#ffb3dc" opacity="0.75"/>
+      <polygon points="-9,-4 0,-2 -6,8" fill="#ff5fb4" opacity="0.55"/>
+      <polygon points="9,-4 6,8 0,-2" fill="#b4105f" opacity="0.55"/>
+      <polygon points="0,-2 6,8 0,12 -6,8" fill="#c8126d" opacity="0.45"/>
+      <polygon points="0,-11 9,-4 6,8 0,12 -6,8 -9,-4" fill="none" stroke="#fff0f8" stroke-width="0.9" opacity="0.85"/>
+      <circle cx="-3.2" cy="-5.6" r="1.6" fill="#ffffff" opacity="0.95"/>
+    </g>
   </defs>
 
-  <!-- peaks -->
-  <path d="M22 62 L12 20 L56 41 L100 9 L144 41 L188 20 L178 62 Z"
-        fill="url(#peaks)" stroke="#9a6b24" stroke-width="2" stroke-linejoin="round"/>
+  <!-- crown body: outer points + central arch -->
+  <path id="peaks" d="M20 86 L30 36 Q50 54 58 60 Q66 56 76 18 Q92 50 100 50 Q110 50 120 4 Q130 50 140 50 Q148 50 164 18 Q174 56 182 60 Q190 54 210 36 L220 86 Z"
+        fill="url(#gold)" stroke="#7a4e10" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M20 86 L30 36 Q50 54 58 60 Q66 56 76 18 Q92 50 100 50 Q110 50 120 4 Q130 50 140 50 Q148 50 164 18 Q174 56 182 60 Q190 54 210 36 L220 86 Z"
+        fill="url(#goldSheen)"/>
+  <!-- inner bevel line -->
+  <path d="M28 82 L35 46 Q52 62 58 67 Q68 62 76 30 Q90 56 100 56 Q112 56 120 16 Q128 56 140 56 Q150 56 164 30 Q172 62 182 67 Q188 62 205 46 L212 82"
+        fill="none" stroke="#fff4cc" stroke-width="1.6" opacity="0.7" stroke-linejoin="round"/>
+  <!-- specular streaks on the peaks -->
+  <path d="M118 12 L121 30" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+  <path d="M74 26 L78 40" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+  <path d="M162 26 L166 40" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+  <path d="M32 44 L36 56" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+  <path d="M208 44 L204 56" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
 
-  <!-- finial balls on the points -->
-  <circle cx="12" cy="17" r="5" fill="url(#peaks)" stroke="#9a6b24" stroke-width="1.5"/>
-  <circle cx="100" cy="8" r="6" fill="url(#peaks)" stroke="#9a6b24" stroke-width="1.5"/>
-  <circle cx="188" cy="17" r="5" fill="url(#peaks)" stroke="#9a6b24" stroke-width="1.5"/>
+  <!-- finial balls -->
+  <circle cx="120" cy="6" r="6" fill="url(#ball)" stroke="#7a4e10" stroke-width="1.3"/>
+  <circle cx="76" cy="18" r="5" fill="url(#ball)" stroke="#7a4e10" stroke-width="1.2"/>
+  <circle cx="164" cy="18" r="5" fill="url(#ball)" stroke="#7a4e10" stroke-width="1.2"/>
+  <circle cx="30" cy="36" r="4.2" fill="url(#ball)" stroke="#7a4e10" stroke-width="1.1"/>
+  <circle cx="210" cy="36" r="4.2" fill="url(#ball)" stroke="#7a4e10" stroke-width="1.1"/>
 
-  <!-- pink gems, like the logo's tiara -->
-  <circle cx="100" cy="40" r="6.5" fill="#e0197f"/>
-  <circle cx="98" cy="38" r="2" fill="#ff8ccb" opacity="0.9"/>
-  <circle cx="57" cy="49" r="4" fill="#e0197f" opacity="0.9"/>
-  <circle cx="143" cy="49" r="4" fill="#e0197f" opacity="0.9"/>
+  <!-- faceted pink gems -->
+  <use href="#facet" transform="translate(120 42) scale(1.25)"/>
+  <use href="#facet" transform="translate(76 50) scale(0.8)"/>
+  <use href="#facet" transform="translate(164 50) scale(0.8)"/>
+  <circle cx="38" cy="66" r="4.5" fill="url(#gem)" stroke="#fff0f8" stroke-width="0.8"/>
+  <circle cx="202" cy="66" r="4.5" fill="url(#gem)" stroke="#fff0f8" stroke-width="0.8"/>
+  <circle cx="36.5" cy="64.5" r="1.3" fill="#ffffff" opacity="0.9"/>
+  <circle cx="200.5" cy="64.5" r="1.3" fill="#ffffff" opacity="0.9"/>
 
   <!-- band (label area) -->
-  <rect x="18" y="58" width="164" height="31" rx="8"
-        fill="url(#band)" stroke="#9a6b24" stroke-width="2"/>
-  <rect x="24" y="61.5" width="152" height="4" rx="2" fill="#fbe3a4" opacity="0.5"/>
+  <rect x="16" y="82" width="208" height="36" rx="9" fill="url(#band)" stroke="#7a4e10" stroke-width="2"/>
+  <rect x="16" y="82" width="208" height="36" rx="9" fill="url(#bandSweep)"/>
+  <rect x="21" y="86" width="198" height="3" rx="1.5" fill="#fff6d2" opacity="0.8"/>
+  <rect x="21" y="111" width="198" height="2" rx="1" fill="#5e3a0a" opacity="0.35"/>
+  <!-- small gems at the band ends -->
+  <circle cx="30" cy="100" r="4.2" fill="url(#gem)" stroke="#fff0f8" stroke-width="0.8"/>
+  <circle cx="210" cy="100" r="4.2" fill="url(#gem)" stroke="#fff0f8" stroke-width="0.8"/>
+  <circle cx="28.6" cy="98.6" r="1.2" fill="#ffffff" opacity="0.9"/>
+  <circle cx="208.6" cy="98.6" r="1.2" fill="#ffffff" opacity="0.9"/>
+
+  <!-- sparkles -->
+  <use href="#spark" transform="translate(104 24) scale(0.95)" fill="#ffffff" opacity="0.95"/>
+  <use href="#spark" transform="translate(186 46) scale(0.7)" fill="#ffffff" opacity="0.9"/>
+  <use href="#spark" transform="translate(52 44) scale(0.6)" fill="#ffffff" opacity="0.85"/>
+  <use href="#spark" transform="translate(140 30) scale(0.5)" fill="#ffffff" opacity="0.8"/>
+  <circle cx="92" cy="36" r="4" fill="url(#glint)"/>
+  <circle cx="176" cy="30" r="3" fill="url(#glint)"/>
 </svg>
