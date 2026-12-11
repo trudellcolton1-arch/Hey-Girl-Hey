@@ -97,7 +97,7 @@ A hot pink **I Need Help Now** button under the hero. Flow: confirm sheet (with 
 - [ ] Replace placeholder phone `(000) 000-0000` and `@hghey.org` emails with real ones.
 - [ ] Wire the contact form (Formspree, Netlify Forms, or Supabase Edge Function).
 - [x] Donate buttons link to the PayPal donation page (opens in a new tab).
-- [ ] Add 501(c)(3) status and EIN to the Donate card once approved.
+- [x] 501(c)(3) status and EIN 42-5094251 on the Donate card, footer, Privacy, and Terms.
 - [ ] Set real domain in `og:url`, JSON-LD `url`, `sitemap.xml`, `robots.txt`, and all `@hghey.org` emails once mailboxes exist.
 - [x] Privacy, Terms, and On-Call Alert Program pages (`/privacy`, `/terms`, `/sms-alerts`), linked in every footer.
 - [ ] Never publish a shelter or safe-house address. Use a PO Box.
