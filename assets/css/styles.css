@@ -452,3 +452,9 @@ strong { font-weight: 500; }
 .partner-slot { border: 2px dashed var(--line); background: var(--pink-50); min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; text-align: center; padding: 1.5rem; }
 .partner-slot span { font-size: 1.15rem; font-weight: 500; color: var(--pink-900); letter-spacing: 0.04em; }
 .partner-slot small { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; color: var(--muted); }
+
+/* Freedom Missionary Baptist Church text header (wordmark styled after freedommbc.org header: Allura script, white on deep red) */
+.partner-card__wordmark { align-self: stretch; margin: -1.75rem -1.75rem 1.5rem; padding: 1.4rem 1rem 1.2rem; background: linear-gradient(100deg, #7a1f24 0%, #9b2f33 45%, #6e2a2e 100%); color: #fff; text-align: center; }
+.partner-card__wordmark-name { font-family: 'Allura', 'Snell Roundhand', 'Brush Script MT', cursive; font-weight: 400; font-size: clamp(2.1rem, 3.4vw, 3rem); line-height: 1.25; margin: 0 0 0.35rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.35); }
+.partner-card__wordmark-name span { font-size: 1.4em; font-weight: 700; }
+.partner-card__wordmark-sub { font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; margin: 0; color: #fff; }
