@@ -73,8 +73,8 @@ module.exports = async (req, res) => {
   const again = attempt > 1 ? ` This is call number ${attempt}.` : '';
   const where = hasLoc ? 'Her location is in the alert text and email.' : 'Her location was not available. Check the alert for details.';
   const line = isTest
-    ? `H.E.Y. G.I.R.L. test. This is only a test of the emergency alert line.${again}`
-    : `H.E.Y. G.I.R.L. emergency${who}. A girl pressed the panic button. Check your texts and email now for her location.${again}`;
+    ? `Hey Girl test. This is only a test of the emergency alert line.${again}`
+    : `Hey Girl emergency${who}. A girl pressed the panic button. Check your texts and email now for her location.${again}`;
   const detail = isTest ? '' : ` ${where} Alert I D ${id.split('').join(' ')}. If there is immediate danger, call 9 1 1.`;
   const carry = new URLSearchParams({ id: q.get('id') || '', name: q.get('name') || '', loc: hasLoc ? '1' : '0', attempt: String(attempt), to: q.get('to') || '' });
   const ackUrl = esc(`/api/voice?ack=1&${carry}`);

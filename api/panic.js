@@ -85,14 +85,14 @@ function buildMessage(a) {
   const who = a.name ? `Name: ${a.name}\n` : '';
   const phone = a.phone ? `Phone: ${a.phone}\n` : '';
   const note = a.note ? `Note: ${a.note}\n` : '';
-  return `H.E.Y. G.I.R.L. PANIC ALERT\n${when} CT\n${who}${phone}${loc}\n${note}Call 911 if there is immediate danger. Do not approach alone.\nAlert ID ${a.id}`;
+  return `HEY GIRL PANIC ALERT\n${when} CT\n${who}${phone}${loc}\n${note}Call 911 if there is immediate danger. Do not approach alone.\nAlert ID ${a.id}`;
 }
 
 function buildShortMessage(a) {
   // Carrier gateways truncate around 160 chars. Keep it tight.
   const loc = a.lat != null ? `https://maps.google.com/?q=${a.lat},${a.lng}` : 'no location';
   const who = a.name ? ` ${a.name}.` : '';
-  return `H.E.Y. G.I.R.L. ALERT${who} ${loc} Call 911 if danger. ID ${a.id}`;
+  return `HEY GIRL ALERT${who} ${loc} Call 911 if danger. ID ${a.id}`;
 }
 
 async function sendGatewaySms(a) {
