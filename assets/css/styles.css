@@ -453,8 +453,9 @@ strong { font-weight: 500; }
 .partner-slot span { font-size: 1.15rem; font-weight: 500; color: var(--pink-900); letter-spacing: 0.04em; }
 .partner-slot small { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; color: var(--muted); }
 
-/* Freedom Missionary Baptist Church text header (wordmark styled after freedommbc.org header: Allura script, white on deep red) */
-.partner-card__wordmark { align-self: stretch; margin: -1.75rem -1.75rem 1.5rem; padding: 1.4rem 1rem 1.2rem; background: linear-gradient(100deg, #7a1f24 0%, #9b2f33 45%, #6e2a2e 100%); color: #fff; text-align: center; }
-.partner-card__wordmark-name { font-family: 'Allura', 'Snell Roundhand', 'Brush Script MT', cursive; font-weight: 400; font-size: clamp(2.1rem, 3.4vw, 3rem); line-height: 1.25; margin: 0 0 0.35rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.35); }
-.partner-card__wordmark-name span { font-size: 1.4em; font-weight: 700; }
-.partner-card__wordmark-sub { font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; margin: 0; color: #fff; }
+/* Freedom Missionary Baptist Church official logo */
+.partner-card__logo { width: min(100%, 260px); aspect-ratio: 1 / 1; margin: 0.25rem auto 1.25rem; padding: 0.5rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 6px 18px rgba(63,42,9,0.08); display: grid; place-items: center; }
+.partner-card__logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+.partner-card__logo--portrait { width: min(100%, 200px); aspect-ratio: 197 / 256; }
+.partner-card__logo--portrait img { object-fit: contain; object-position: top; }
+.partner-card__mission { color: var(--ink-soft); font-size: 0.95rem; max-width: 42ch; }
