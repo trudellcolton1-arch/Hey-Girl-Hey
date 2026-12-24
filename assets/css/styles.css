@@ -433,3 +433,22 @@ strong { font-weight: 500; }
 .cal__item--special .cal__date::after { content: "Special occasion"; margin-left: 0.6rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--pink-900); color: #fff; padding: 0.15rem 0.5rem; vertical-align: middle; }
 .cal__flyers { display: grid; gap: 1.5rem; align-content: start; }
 .cal__flyers img { border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(122,11,64,0.12); }
+
+
+/* ---------- Partner With Us ---------- */
+.mx-auto { margin-inline: auto; }
+.partner-jump { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin: 0; }
+.partner-grid { align-items: stretch; }
+.partner-card { text-align: center; display: flex; flex-direction: column; align-items: center; border-top: 4px solid var(--gold-500); }
+.partner-card__monogram { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; margin: 0.25rem 0 1.25rem; background: radial-gradient(circle at 35% 30%, #fff8e6, #f3d38a 45%, #d9a21b 100%); border: 3px solid #fff; box-shadow: 0 0 0 3px var(--gold-500), 0 6px 18px rgba(63,42,9,0.18); }
+.partner-card__monogram span { font-family: var(--font); font-weight: 600; font-size: 1.6rem; letter-spacing: 0.08em; color: var(--crown-ink); }
+.partner-card__badge { display: inline-block; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; font-weight: 500; color: var(--pink-900); background: var(--pink-100); padding: 0.25rem 0.8rem; border-radius: 999px; margin-bottom: 0.75rem; }
+.partner-card h3 { margin-bottom: 0.35rem; }
+.partner-card__pastor { color: var(--pink-700); font-weight: 500; margin-bottom: 0.35rem; }
+.partner-card__address { font-style: normal; color: var(--ink-soft); margin-bottom: 0.75rem; }
+.partner-cta { margin-top: clamp(2rem, 4vw, 3rem); padding-top: 0.5rem; }
+.partner-cta p { max-width: 60ch; margin-inline: auto; }
+.partner-cta .fineprint { margin-top: 1rem; }
+.partner-slot { border: 2px dashed var(--line); background: var(--pink-50); min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; text-align: center; padding: 1.5rem; }
+.partner-slot span { font-size: 1.15rem; font-weight: 500; color: var(--pink-900); letter-spacing: 0.04em; }
+.partner-slot small { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; color: var(--muted); }
