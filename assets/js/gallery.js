@@ -8,12 +8,19 @@
   var btnClose = document.getElementById('lightbox-close');
   var btnPrev = document.getElementById('lightbox-prev');
   var btnNext = document.getElementById('lightbox-next');
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.gallery-item__btn'));
-  var photos = buttons.map(function (b) {
-    var im = b.querySelector('img');
-    var grid = b.closest('.gallery-grid');
-    return { src: im.getAttribute('src'), alt: im.getAttribute('alt') || '', album: grid ? (grid.getAttribute('data-album') || '') : '' };
+  // Each album is its own lightbox sequence, so the counter reads "2 / 4" within that album.
+  var albums = Array.prototype.slice.call(document.querySelectorAll('.gallery-album')).map(function (sec) {
+    var btns = Array.prototype.slice.call(sec.querySelectorAll('.gallery-item__btn'));
+    var title = sec.getAttribute('data-album') || '';
+    return {
+      buttons: btns,
+      photos: btns.map(function (b) {
+        var im = b.querySelector('img');
+        return { src: im.getAttribute('src'), alt: im.getAttribute('alt') || '', album: title };
+      })
+    };
   });
+  var photos = [];
   var index = 0;
   var opener = null;
 
@@ -30,7 +37,8 @@
       var pre = new Image(); pre.src = q.src;
     });
   }
-  function open(i, from) {
+  function open(i, from, list) {
+    photos = list;
     opener = from || null;
     show(i);
     lb.hidden = false;
@@ -42,8 +50,10 @@
     document.body.classList.remove('lightbox-open');
     if (opener) opener.focus();
   }
-  buttons.forEach(function (b, i) {
-    b.addEventListener('click', function () { open(i, b); });
+  albums.forEach(function (al) {
+    al.buttons.forEach(function (b, i) {
+      b.addEventListener('click', function () { open(i, b, al.photos); });
+    });
   });
   btnClose.addEventListener('click', close);
   btnPrev.addEventListener('click', function () { show(index - 1); });
