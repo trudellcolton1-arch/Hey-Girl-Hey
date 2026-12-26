@@ -532,3 +532,9 @@ body.lightbox-open { overflow: hidden; }
 @media (min-width: 1200px) {
   .site-nav a { white-space: nowrap; padding: 0.5rem 0.6rem; }
 }
+
+/* Second gallery album + meeting video */
+.gallery-album--alt { background: #fff; }
+.gallery-video { margin: clamp(1.5rem, 3vw, 2.25rem) auto 0; max-width: 900px; text-align: center; }
+.gallery-video__title { margin-bottom: 0.75rem; }
+.gallery-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; box-shadow: 0 8px 24px rgba(63,42,9,0.14); }
