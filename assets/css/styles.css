@@ -473,3 +473,62 @@ strong { font-weight: 500; }
   .founder__item + .founder__item { border-left: 1px solid rgba(255,210,122,0.35); padding-left: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .founder__who--lead { animation: none; } }
+
+/* ---------- Photo Gallery ---------- */
+.gallery-album { background: var(--pink-50); }
+.album-head { margin-bottom: clamp(1.25rem, 3vw, 2rem); padding-bottom: 1rem; border-bottom: 2px solid var(--line); }
+.album-head .eyebrow { margin-bottom: 0.4rem; }
+.album-head__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.album-head__title { margin: 0; }
+.album-head__count { display: inline-block; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; font-weight: 500; color: var(--crown-ink); background: linear-gradient(135deg, #f6d58a, #e4a85b); padding: 0.25rem 0.8rem; border-radius: 999px; white-space: nowrap; }
+.album-head__meta { margin: 0.4rem 0 0; color: var(--ink-soft); font-size: 1.05rem; }
+.album-head__meta time { color: var(--pink-900); font-weight: 500; }
+.gallery-grid { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 0.6rem; }
+.gallery-item { margin: 0 0 0.6rem; break-inside: avoid; -webkit-column-break-inside: avoid; }
+.gallery-item__btn { display: block; width: 100%; padding: 0; border: 0; background: #fff; border-radius: 12px; overflow: hidden; cursor: zoom-in; box-shadow: 0 4px 14px rgba(63,42,9,0.10); transition: transform 0.2s, box-shadow 0.2s; }
+.gallery-item__btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(192,20,106,0.18); }
+.gallery-item__btn:focus-visible { outline: 3px solid var(--pink-700); outline-offset: 3px; }
+.gallery-item__btn img { width: 100%; height: auto; display: block; }
+.gallery-featured { margin: 0 0 0.6rem; }
+.gallery-featured .gallery-item__btn img { width: 100%; height: auto; }
+.gallery-hint { margin: 1.25rem 0 0; }
+@media (min-width: 640px) {
+  .gallery-grid { columns: 3; column-gap: 0.9rem; }
+  .gallery-item { margin-bottom: 0.9rem; }
+  .gallery-featured { margin-bottom: 0.9rem; }
+}
+@media (min-width: 1024px) {
+  .gallery-grid { columns: 4; column-gap: 1.1rem; }
+  .gallery-item { margin-bottom: 1.1rem; }
+  .gallery-featured { margin-bottom: 1.1rem; }
+}
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(24, 10, 18, 0.94); display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto 1fr; align-items: center; }
+.lightbox__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; color: #fff; }
+.lightbox__caption { margin: 0; font-size: 0.95rem; letter-spacing: 0.04em; flex: 1; }
+.lightbox__counter { margin: 0; font-size: 0.95rem; color: #f6d58a; white-space: nowrap; }
+.lightbox__btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 50%; width: 48px; height: 48px; font-size: 2rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0 0 4px; font-family: var(--font); }
+.lightbox__btn:hover { background: rgba(255,255,255,0.25); }
+.lightbox__btn:focus-visible { outline: 3px solid #f6d58a; outline-offset: 2px; }
+.lightbox__close { font-size: 2.2rem; }
+.lightbox__nav { margin: 0 0.5rem; }
+.lightbox__stage { margin: 0; grid-column: 2; grid-row: 2; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 0 1rem; }
+.lightbox__img { max-width: 100%; max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); width: auto; height: auto; object-fit: contain; border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+.lightbox__nav--prev { grid-column: 1; grid-row: 2; }
+.lightbox__nav--next { grid-column: 3; grid-row: 2; }
+body.lightbox-open { overflow: hidden; }
+@media (max-width: 639px) {
+  .lightbox { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; }
+  .lightbox__stage { grid-column: 1 / -1; grid-row: 2; padding: 0 0.5rem; }
+  .lightbox__img { max-height: calc(100dvh - 160px); }
+  .lightbox__nav { margin: 0.5rem auto 1rem; }
+  .lightbox__nav--prev { grid-column: 1; grid-row: 3; }
+  .lightbox__nav--next { grid-column: 2; grid-row: 3; }
+  .lightbox__caption { font-size: 0.85rem; }
+}
+
+/* Gallery link added: keep every nav label on one line on wide desktops too. */
+@media (min-width: 1200px) {
+  .site-nav a { white-space: nowrap; padding: 0.5rem 0.6rem; }
+}
