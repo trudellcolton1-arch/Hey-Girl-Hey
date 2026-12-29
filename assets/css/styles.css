@@ -289,6 +289,14 @@ strong { font-weight: 500; }
 .scriptures { display: grid; gap: 1rem; margin-top: 1.5rem; }
 .scripture { margin: 0; padding: 1rem 1.25rem; border-left: 3px solid var(--pink-700); background: var(--pink-50); }
 .scripture p { margin: 0 0 0.3rem; font-style: italic; color: var(--ink-soft); }
+.scripture.about-statement p {
+  font-family: 'Lora', Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
 .scripture cite { font-style: normal; font-weight: 500; font-size: 0.85rem; color: var(--pink-900); }
 
 /* ---------- Resources (Get Help) ---------- */
