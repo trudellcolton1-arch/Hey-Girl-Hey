@@ -406,6 +406,10 @@ strong { font-weight: 500; }
 .event__rides { border-left: 3px solid var(--teal-500); background: #fff; padding: 0.9rem 1.1rem; margin-bottom: 0; }
 @media (max-width: 899px) { .event__details { text-align: center; } .event__meta li { text-align: left; } .event__rides { text-align: left; } }
 
+.event__title--nye { color: var(--pink-900); font-weight: 600; }
+.event__calendar { margin-bottom: 0; }
+.event__inner + .event__empty { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); text-align: center; }
+
 /* ---------- Past events (home) ---------- */
 .past-events__grid { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .past-event { max-width: 260px; }
