@@ -54,6 +54,87 @@
     });
   }
 
+  // ---------- Events dropdown ----------
+  var desktopNav = window.matchMedia('(min-width: 1024px)');
+  document.querySelectorAll('.site-nav .nav-dropdown').forEach(function (item) {
+    var button = item.querySelector('.nav-dropdown__toggle');
+    var menu = item.querySelector('.nav-dropdown__menu');
+    var closeTimer = null;
+    var pinned = false;
+
+    function setOpen(open) {
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      if (!open) pinned = false;
+    }
+
+    item.addEventListener('pointerenter', function (e) {
+      if (desktopNav.matches && e.pointerType === 'mouse') setOpen(true);
+    });
+    item.addEventListener('pointerleave', function (e) {
+      if (!desktopNav.matches || e.pointerType !== 'mouse') return;
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        var focused = document.activeElement;
+        if (item.contains(focused) && focused.matches(':focus-visible')) return;
+        setOpen(false);
+      }, 160);
+    });
+
+    item.addEventListener('focusin', function (e) {
+      if (desktopNav.matches && e.target === button && button.matches(':focus-visible')) setOpen(true);
+    });
+    item.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !item.contains(e.relatedTarget)) setOpen(false);
+    });
+
+    button.addEventListener('click', function () {
+      if (menu.hidden) {
+        setOpen(true);
+        pinned = true;
+      } else if (desktopNav.matches && !pinned) {
+        // Hover or keyboard focus already opened it; the first click keeps it open.
+        pinned = true;
+      } else {
+        setOpen(false);
+      }
+    });
+
+    item.addEventListener('keydown', function (e) {
+      var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+      if (e.key === 'Escape' && !menu.hidden) {
+        button.focus();
+        setOpen(false);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        var current = links.indexOf(document.activeElement);
+        setOpen(true);
+        links[current < 0 ? 0 : Math.min(current + 1, links.length - 1)].focus();
+      } else if (e.key === 'ArrowUp' && !menu.hidden) {
+        e.preventDefault();
+        var index = links.indexOf(document.activeElement);
+        if (index <= 0) button.focus();
+        else links[index - 1].focus();
+      }
+    });
+
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('click', function (e) {
+      if (!item.contains(e.target)) setOpen(false);
+    });
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        if (nav && !nav.classList.contains('is-open')) setOpen(false);
+      });
+    }
+    if (desktopNav.addEventListener) {
+      desktopNav.addEventListener('change', function () { setOpen(false); });
+    }
+  });
+
   // ---------- Forms (placeholders) ----------
   // TODO: Replace with Formspree / Mailchimp / Supabase function.
   ['contact-form', 'newsletter-form'].forEach(function (id) {

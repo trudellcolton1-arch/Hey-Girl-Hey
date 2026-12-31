@@ -20,6 +20,7 @@ Multi-page static site. Clean URLs via `vercel.json` (`/about` serves `about.htm
 ```
 index.html            # Home: hero, three-column band, newsletter + contact
 about.html            # Purpose, Mission, Vision, Pillars, Scriptures
+events.html           # Upcoming Events and Past Events
 team.html             # Officers, Board of Directors, S'HEROs (mentors)
 get-help.html         # Domestic violence resources + safe browsing
 support.html          # Give, Volunteer, Mentor, Pray, Partner
@@ -33,9 +34,9 @@ assets/img/           # logo.webp/.jpg, logo-sm.jpg, favicon.svg/.png, apple-tou
 
 Header and footer are duplicated in each page. To change them, edit every `.html` file (a `sed` across `*.html` works).
 
-### Adding a home-page event
+### Adding an event
 
-Events live in `index.html` in the **Upcoming Events** section (`<article class="event__inner">` blocks, soonest first) and the **Past Events** section (`<li class="past-event">` cards, newest first). Each card carries the data `assets/js/events.js` needs to move it to Past Events automatically the day **after** its end date (America/Chicago):
+Events live in `events.html` in the **Upcoming Events** section (`<article class="event__inner">` blocks, soonest first) and the **Past Events** section (`<li class="past-event">` cards, newest first). Each card carries the data `assets/js/events.js` needs to move it to Past Events automatically the day **after** its end date (America/Chicago):
 
 - `data-end-date` — the event's last day, `YYYY-MM-DD`
 - `data-title` — the title for its Past Events card

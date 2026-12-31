@@ -550,3 +550,78 @@ body.lightbox-open { overflow: hidden; }
 .gallery-video { margin: clamp(1.5rem, 3vw, 2.25rem) auto 0; max-width: 900px; text-align: center; }
 .gallery-video__title { margin-bottom: 0.75rem; }
 .gallery-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; box-shadow: 0 8px 24px rgba(63,42,9,0.14); }
+
+/* ---------- Events dropdown ---------- */
+@media (min-width: 1024px) {
+  .site-header__inner { width: min(100% - 2rem, 1440px); gap: 1rem; }
+  .site-header .brand { flex-shrink: 0; }
+  .site-nav > ul { gap: 0; }
+  .site-nav > ul > li > a:not(.crown-btn),
+  .site-nav .nav-dropdown__toggle { padding: 0.5rem 0.4rem; font-size: 0.95rem; white-space: nowrap; }
+  .site-nav .crown-btn { margin-left: 0.6rem; }
+}
+@media (min-width: 1360px) {
+  .site-nav > ul > li > a:not(.crown-btn),
+  .site-nav .nav-dropdown__toggle { padding: 0.5rem 0.6rem; font-size: 1.05rem; }
+}
+
+.nav-dropdown { position: relative; }
+.nav-dropdown__toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+  width: 100%; padding: 0.65rem 0.5rem; border: 0; background: none;
+  font-family: inherit; font-size: 1.05rem; font-weight: 400; line-height: inherit;
+  text-align: left; color: var(--pink-700); cursor: pointer;
+}
+.nav-dropdown__toggle.is-current { color: var(--pink-900); font-weight: 500; }
+.nav-dropdown__toggle:focus-visible,
+.site-nav .nav-dropdown__menu a:focus-visible { outline: 2px solid var(--pink-900); outline-offset: -2px; }
+.nav-dropdown__arrow { display: inline-block; flex-shrink: 0; width: 0.42em; height: 0.42em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.15s; }
+.nav-dropdown__toggle[aria-expanded="true"] .nav-dropdown__arrow { transform: translateY(2px) rotate(225deg); }
+
+.site-nav .nav-dropdown__menu {
+  flex-direction: column; align-items: stretch; gap: 0.15rem;
+  margin: 0.15rem 0 0.25rem 0.6rem; padding: 0.15rem 0 0.15rem 0.65rem;
+  border-left: 2px solid var(--line); background: #fff;
+}
+.site-nav .nav-dropdown__menu a { font-size: 1rem; }
+
+@media (min-width: 1024px) {
+  .nav-dropdown__toggle { width: auto; }
+  .site-nav .nav-dropdown__menu {
+    position: absolute; top: 100%; left: 0; z-index: 910;
+    min-width: 220px; margin: 0; padding: 0.4rem;
+    border: 1px solid var(--line); border-top: 3px solid var(--gold-500);
+    border-radius: 4px; box-shadow: 0 12px 30px rgba(63, 20, 43, 0.16);
+  }
+  .site-nav .nav-dropdown__menu a { display: block; padding: 0.65rem 0.85rem; font-size: 1rem; white-space: nowrap; border-radius: 2px; }
+  .site-nav .nav-dropdown__menu a:hover,
+  .site-nav .nav-dropdown__menu a:focus-visible { background: var(--pink-50); color: var(--pink-900); }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  /* Give the navigation its own row on smaller desktop screens. */
+  .site-header__inner { flex-wrap: wrap; justify-content: center; gap: 0.25rem; padding: 0.6rem 0; }
+  .site-nav > ul { justify-content: center; gap: 0.15rem; }
+  .site-nav > ul > li > a:not(.crown-btn),
+  .site-nav .nav-dropdown__toggle { padding: 0.4rem 0.6rem; font-size: 1rem; }
+}
+
+@media (max-width: 1023px) {
+  .site-nav.is-open { max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem); overflow-y: auto; overscroll-behavior: contain; }
+  .site-nav .nav-dropdown__menu a:hover,
+  .site-nav .nav-dropdown__menu a:focus-visible { background: var(--pink-50); color: var(--pink-900); }
+}
+
+#upcoming, #past, #calendar { scroll-margin-top: 100px; }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  #upcoming, #past, #calendar { scroll-margin-top: 140px; }
+}
+
+.nav-dropdown__toggle { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 1023px) {
+  .site-nav .nav-dropdown__toggle[aria-expanded="true"] { background: var(--pink-50); color: var(--pink-900); border-radius: 4px; }
+  .site-nav:has(.nav-dropdown__toggle[aria-expanded="true"]) > ul { gap: 0; padding-top: 0.5rem; padding-bottom: 0.6rem; }
+  .site-nav:has(.nav-dropdown__toggle[aria-expanded="true"]) > ul > li > a:not(.crown-btn) { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+  .site-nav .nav-dropdown__toggle { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .site-nav .nav-dropdown__menu a { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+}

@@ -1,7 +1,7 @@
 /* Moves ended events from Upcoming Events into Past Events (newest first).
    An event is "past" starting the day AFTER its data-end-date, judged in America/Chicago.
    The server-rendered HTML should already be correct on deploy day; this script keeps it
-   correct afterwards without a redeploy. See the comments in index.html for the data fields. */
+   correct afterwards without a redeploy. See the comments in events.html for the data fields. */
 (function () {
   'use strict';
 
