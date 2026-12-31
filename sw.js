@@ -1,5 +1,5 @@
 /* Hey Girl service worker. Shell cached for offline; HTML network-first; API never cached. */
-const VERSION = 'hg-v11';
+const VERSION = 'hg-v12';
 const SHELL = ['/', '/get-help', '/offline', '/assets/css/styles.css', '/assets/js/main.js', '/assets/js/panic.js', '/assets/js/butterflies.js', '/assets/js/events.js', '/assets/img/logo-sm.jpg', '/assets/img/logo.jpg', '/assets/img/icon-192.png', '/assets/img/crown-btn.svg?v=2'];
 
 self.addEventListener('install', e => {
@@ -17,5 +17,15 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(e.request).then(r => r || caches.match('/offline'))));
     return;
   }
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return r; })));
+  // Let the browser handle video and byte-range requests directly (required by Safari).
+  if (e.request.headers.has('range') || e.request.destination === 'video' || /\.(mp4|webm|mov)$/i.test(url.pathname)) return;
+  e.respondWith(caches.match(e.request).catch(() => undefined).then(hit => hit || fetch(e.request).then(r => {
+    // Only keep complete, successful responses so a temporary error is never cached.
+    if (r.status === 200 && r.type === 'basic') {
+      const copy = r.clone();
+      const saved = caches.open(VERSION).then(c => c.put(e.request, copy)).catch(() => {});
+      e.waitUntil(saved);
+    }
+    return r;
+  })));
 });
