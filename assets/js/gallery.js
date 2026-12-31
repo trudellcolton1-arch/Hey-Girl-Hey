@@ -16,7 +16,7 @@
       buttons: btns,
       photos: btns.map(function (b) {
         var im = b.querySelector('img');
-        return { src: im.getAttribute('src'), alt: im.getAttribute('alt') || '', album: title };
+        return { src: im.getAttribute('data-full') || im.getAttribute('src'), alt: im.getAttribute('alt') || '', album: title };
       })
     };
   });
